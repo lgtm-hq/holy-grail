@@ -9,7 +9,7 @@ interface Props {
 const { showDifficultyFilter = false } = Astro.props;
 
 // Build categories list with "All Guides" first
-const allCategoriesData = getAllCategories().filter(c => c.slug !== 'tools');
+const allCategoriesData = getAllCategories().filter((c) => c.slug !== 'tools');
 const categories = [
   {
     slug: 'all',
@@ -17,7 +17,7 @@ const categories = [
     icon: '📜',
     color: 'var(--grail-gold)',
   },
-  ...allCategoriesData.map(c => ({
+  ...allCategoriesData.map((c) => ({
     slug: c.slug,
     name: c.name,
     icon: c.icon,
@@ -42,7 +42,9 @@ const difficulties = getAllDifficulties();
           aria-pressed="false"
           style={`--category-color: ${category.color};`}
         >
-          <span class="pill-icon" aria-hidden="true">{category.icon}</span>
+          <span class="pill-icon" aria-hidden="true">
+            {category.icon}
+          </span>
           <span class="pill-label">{category.name}</span>
         </button>
       ))}
@@ -60,7 +62,9 @@ const difficulties = getAllDifficulties();
           data-difficulty={diff.value}
           aria-pressed="false"
         >
-          <span class="pill-icon" aria-hidden="true">{diff.icon}</span>
+          <span class="pill-icon" aria-hidden="true">
+            {diff.icon}
+          </span>
           <span class="pill-label">{diff.label}</span>
         </button>
       ))}
@@ -93,7 +97,10 @@ const difficulties = getAllDifficulties();
       currentDifficulty = difficulty;
       difficultyPills.forEach((p) => {
         const pillDifficulty = (p as HTMLElement).dataset.difficulty;
-        p.setAttribute('aria-pressed', pillDifficulty === difficulty ? 'true' : 'false');
+        p.setAttribute(
+          'aria-pressed',
+          pillDifficulty === difficulty ? 'true' : 'false'
+        );
       });
     }
 
@@ -103,8 +110,10 @@ const difficulties = getAllDifficulties();
         const cardCategory = cardEl.dataset.category?.toLowerCase() || '';
         const cardDifficulty = cardEl.dataset.difficulty?.toLowerCase() || '';
 
-        const matchesCategory = currentCategory === 'all' || cardCategory === currentCategory;
-        const matchesDifficulty = currentDifficulty === 'all' || cardDifficulty === currentDifficulty;
+        const matchesCategory =
+          currentCategory === 'all' || cardCategory === currentCategory;
+        const matchesDifficulty =
+          currentDifficulty === 'all' || cardDifficulty === currentDifficulty;
 
         cardEl.style.display = matchesCategory && matchesDifficulty ? '' : 'none';
       });
@@ -155,10 +164,14 @@ const difficulties = getAllDifficulties();
 
   // Re-register astro:after-swap listener after each invocation
   function registerSwapListener() {
-    document.addEventListener('astro:after-swap', () => {
-      initFilters();
-      registerSwapListener();
-    }, { once: true });
+    document.addEventListener(
+      'astro:after-swap',
+      () => {
+        initFilters();
+        registerSwapListener();
+      },
+      { once: true }
+    );
   }
 
   // Initialize on page load (handle case where DOM is already ready)
@@ -219,7 +232,7 @@ const difficulties = getAllDifficulties();
     background: var(--turbo-bg-overlay);
   }
 
-  .category-pill[aria-pressed="true"] {
+  .category-pill[aria-pressed='true'] {
     background: var(--category-color, var(--grail-gold));
     border-color: var(--category-color, var(--grail-gold));
     color: var(--turbo-bg-base);
@@ -268,7 +281,7 @@ const difficulties = getAllDifficulties();
     color: var(--turbo-text-primary);
   }
 
-  .difficulty-pill[aria-pressed="true"] {
+  .difficulty-pill[aria-pressed='true'] {
     background: var(--grail-gold);
     border-color: var(--grail-gold);
     color: var(--turbo-bg-base);

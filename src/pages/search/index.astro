@@ -12,9 +12,7 @@ import { withBase } from '../../lib/paths';
     <div class="container">
       <div class="page-header">
         <h1>Search Guides</h1>
-        <p class="page-description">
-          Find the installation guide you're looking for
-        </p>
+        <p class="page-description">Find the installation guide you're looking for</p>
       </div>
 
       <div id="search" class="search-wrapper"></div>
@@ -35,7 +33,13 @@ import { withBase } from '../../lib/paths';
 
 <link href={withBase('pagefind/pagefind-ui.css')} rel="stylesheet" />
 
-<script is:inline define:vars={{ base: withBase(''), pagefindJsPath: withBase('pagefind/pagefind-ui.js') }}>
+<script
+  is:inline
+  define:vars={{
+    base: withBase(''),
+    pagefindJsPath: withBase('pagefind/pagefind-ui.js'),
+  }}
+>
   window.addEventListener('DOMContentLoaded', async () => {
     const searchContainer = document.getElementById('search');
     if (!searchContainer) return;

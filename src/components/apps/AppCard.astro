@@ -17,11 +17,17 @@ const favicon = faviconUrl(app.href);
   data-desc={app.description.toLowerCase()}
   data-price={app.badgeType ?? 'none'}
 >
-  {app.dailyDriver && <span class="daily-star" aria-label="Daily driver">⭐</span>}
+  {app.dailyDriver && (
+    <span class="daily-star" aria-label="Daily driver">
+      ⭐
+    </span>
+  )}
   <div class="card-badges">
     {app.badge && <span class={`badge ${app.badgeType ?? 'none'}`}>{app.badge}</span>}
     {app.priceBadge && <span class="badge price">{app.priceBadge}</span>}
-    {app.tags?.map((tag) => <span class="badge tag">{tag}</span>)}
+    {app.tags?.map((tag) => (
+      <span class="badge tag">{tag}</span>
+    ))}
   </div>
   <div class="card-header">
     <div class="card-fav-wrap">
@@ -35,15 +41,22 @@ const favicon = faviconUrl(app.href);
             height="20"
             loading="lazy"
           />
-          <span class="card-fav-fb" aria-hidden="true">{sectionIcon}</span>
+          <span class="card-fav-fb" aria-hidden="true">
+            {sectionIcon}
+          </span>
         </>
       ) : (
-        <span class="card-fav-fb" style="display:flex" aria-hidden="true">{sectionIcon}</span>
+        <span class="card-fav-fb" style="display:flex" aria-hidden="true">
+          {sectionIcon}
+        </span>
       )}
     </div>
     {app.href ? (
       <a href={app.href} class="card-name" target="_blank" rel="noopener noreferrer">
-        {app.name}<span class="ext" aria-hidden="true">&thinsp;↗</span>
+        {app.name}
+        <span class="ext" aria-hidden="true">
+          &thinsp;↗
+        </span>
       </a>
     ) : (
       <span class="card-name">{app.name}</span>

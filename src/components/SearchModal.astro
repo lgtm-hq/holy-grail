@@ -37,7 +37,9 @@
 
     // Focus search input after short delay
     setTimeout(() => {
-      const input = modal.querySelector('.pagefind-ui__search-input') as HTMLInputElement;
+      const input = modal.querySelector(
+        '.pagefind-ui__search-input'
+      ) as HTMLInputElement;
       if (input) input.focus();
     }, 100);
   }
@@ -54,7 +56,7 @@
   function addCustomClearButton() {
     const form = document.querySelector('#search-modal-container .pagefind-ui__form');
     const input = document.querySelector(
-      '#search-modal-container .pagefind-ui__search-input',
+      '#search-modal-container .pagefind-ui__search-input'
     ) as HTMLInputElement;
     if (!form || !input || document.getElementById('custom-clear-btn')) return;
 

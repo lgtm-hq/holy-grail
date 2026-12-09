@@ -24,11 +24,18 @@ const base = withBase('');
       data-title={title}
       aria-label={`Download ${title} as Markdown`}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <path d="M12 18v-6"/>
-        <path d="M9 15l3-3 3 3"/>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <path d="M12 18v-6" />
+        <path d="M9 15l3-3 3 3" />
       </svg>
       Markdown
     </button>
@@ -41,13 +48,20 @@ const base = withBase('');
       data-title={title}
       aria-label={`Download ${title} as JSON`}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <path d="M8 13h2"/>
-        <path d="M8 17h2"/>
-        <path d="M14 13h2"/>
-        <path d="M14 17h2"/>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <path d="M8 13h2" />
+        <path d="M8 17h2" />
+        <path d="M14 13h2" />
+        <path d="M14 17h2" />
       </svg>
       JSON
     </button>
@@ -60,11 +74,18 @@ const base = withBase('');
       data-title={title}
       aria-label={`Print ${title} as PDF`}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <path d="M10 12h4"/>
-        <path d="M10 16h4"/>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <path d="M10 12h4" />
+        <path d="M10 16h4" />
       </svg>
       Print/PDF
     </button>
@@ -99,7 +120,9 @@ const base = withBase('');
           const safeFilename = slug.replace(/\//g, '-');
 
           // Show loading state - store and restore child nodes for consistency
-          const originalChildren = Array.from(button.childNodes).map((n) => n.cloneNode(true));
+          const originalChildren = Array.from(button.childNodes).map((n) =>
+            n.cloneNode(true)
+          );
           button.textContent = '';
           const spinner = document.createElement('span');
           spinner.className = 'loading-spinner';
@@ -112,7 +135,11 @@ const base = withBase('');
               if (!response.ok) throw new Error('Failed to fetch guide data');
               const data = await response.json();
 
-              downloadFile(JSON.stringify(data, null, 2), `${safeFilename}.json`, 'application/json');
+              downloadFile(
+                JSON.stringify(data, null, 2),
+                `${safeFilename}.json`,
+                'application/json'
+              );
               showNotification('success', 'JSON downloaded successfully!');
             } else if (format === 'md') {
               const response = await fetch(`${base}api/guides/${encodedSlug}.json`);
@@ -126,7 +153,7 @@ const base = withBase('');
               window.print();
               showNotification(
                 'info',
-                'Tip: Enable "Print backgrounds" and disable headers/footers in print settings.',
+                'Tip: Enable "Print backgrounds" and disable headers/footers in print settings.'
               );
             }
           } catch (error) {

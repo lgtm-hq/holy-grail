@@ -9,13 +9,16 @@
  */
 ---
 
-<button
-  class="back-to-top"
-  aria-label="Back to top"
-  type="button"
-  hidden
->
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<button class="back-to-top" aria-label="Back to top" type="button" hidden>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
     <polyline points="18 15 12 9 6 15"></polyline>
   </svg>
 </button>
@@ -36,7 +39,10 @@
     // Remove previous listeners if they exist (before any early returns)
     if (window.__backToTop) {
       window.removeEventListener('scroll', window.__backToTop.scrollHandler);
-      window.__backToTop.button.removeEventListener('click', window.__backToTop.clickHandler);
+      window.__backToTop.button.removeEventListener(
+        'click',
+        window.__backToTop.clickHandler
+      );
       delete window.__backToTop;
     }
 
@@ -50,8 +56,13 @@
 
     function handleClick() {
       // Respect prefers-reduced-motion accessibility setting
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? 'instant' : 'smooth',
+      });
     }
 
     // Store handler and element references for cleanup

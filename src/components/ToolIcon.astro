@@ -28,7 +28,11 @@ const iconPath = icon.type === 'svg' ? withBase(icon.value) : null;
     loading="lazy"
   />
 ) : (
-  <span class:list={['tool-icon', 'tool-icon-emoji', className]} style={`font-size: ${size}px;`} aria-hidden="true">
+  <span
+    class:list={['tool-icon', 'tool-icon-emoji', className]}
+    style={`font-size: ${size}px;`}
+    aria-hidden="true"
+  >
     {icon.value}
   </span>
 )}

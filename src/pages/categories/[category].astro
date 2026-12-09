@@ -27,7 +27,12 @@ export async function getStaticPaths() {
 const { category } = Astro.params;
 const categoryInfo = getCategory(category!);
 const info = categoryInfo
-  ? { name: categoryInfo.name, icon: categoryInfo.icon, description: categoryInfo.description, color: categoryInfo.color }
+  ? {
+      name: categoryInfo.name,
+      icon: categoryInfo.icon,
+      description: categoryInfo.description,
+      color: categoryInfo.color,
+    }
   : { name: category, icon: '📜', description: '', color: '#ccc' };
 
 const base = withBase;
@@ -51,13 +56,21 @@ const categoryGuides = allGuides
 <BaseLayout title={info.name} description={info.description}>
   <Header slot="header" />
 
-  <section class="category-page" data-pagefind-ignore="all" style={`--category-accent: ${info.color}`}>
+  <section
+    class="category-page"
+    data-pagefind-ignore="all"
+    style={`--category-accent: ${info.color}`}
+  >
     <div class="container">
       <!-- Breadcrumb -->
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
-          <li><a href={base('')}>Home</a></li>
-          <li><a href={base('categories/')}>Categories</a></li>
+          <li>
+            <a href={base('')}>Home</a>
+          </li>
+          <li>
+            <a href={base('categories/')}>Categories</a>
+          </li>
           <li aria-current="page">{info.name}</li>
         </ol>
       </nav>
@@ -68,7 +81,9 @@ const categoryGuides = allGuides
         <p class="page-description">{info.description}</p>
         <div class="guide-count">
           <span class="count-number">{categoryGuides.length}</span>
-          <span class="count-label">guide{categoryGuides.length !== 1 ? 's' : ''} in this quest</span>
+          <span class="count-label">
+            guide{categoryGuides.length !== 1 ? 's' : ''} in this quest
+          </span>
         </div>
       </header>
 
@@ -147,7 +162,7 @@ const categoryGuides = allGuides
     color: var(--grail-gold);
   }
 
-  .breadcrumb li[aria-current="page"] {
+  .breadcrumb li[aria-current='page'] {
     color: var(--turbo-text-primary);
     font-weight: 500;
   }

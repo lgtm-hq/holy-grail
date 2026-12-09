@@ -26,7 +26,7 @@ interface Props {
 const { headings, title = 'On This Page' } = Astro.props;
 
 // Filter to only h2 and h3 headings
-const filteredHeadings = headings.filter(h => h.depth >= 2 && h.depth <= 3);
+const filteredHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
 {filteredHeadings.length > 0 && (
@@ -35,7 +35,16 @@ const filteredHeadings = headings.filter(h => h.depth >= 2 && h.depth <= 3);
     <details class="toc-mobile">
       <summary class="toc-mobile-trigger">
         <span class="toc-mobile-title">{title}</span>
-        <svg class="toc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg
+          class="toc-chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
       </summary>
@@ -78,13 +87,15 @@ const filteredHeadings = headings.filter(h => h.depth >= 2 && h.depth <= 3);
 
   function initToc() {
     // Handle both desktop and mobile TOC
-    const tocContainers = document.querySelectorAll('.toc-desktop, .toc-mobile-content');
+    const tocContainers = document.querySelectorAll(
+      '.toc-desktop, .toc-mobile-content'
+    );
     if (tocContainers.length === 0) return;
 
     const allLinks = document.querySelectorAll('.toc-link');
     const headings = Array.from(allLinks)
-      .filter(link => link.closest('.toc-desktop'))
-      .map(link => {
+      .filter((link) => link.closest('.toc-desktop'))
+      .map((link) => {
         const id = link.getAttribute('href')?.slice(1);
         return id ? document.getElementById(id) : null;
       })
@@ -133,7 +144,7 @@ const filteredHeadings = headings.filter(h => h.depth >= 2 && h.depth <= 3);
     // Close mobile TOC when clicking a link
     const mobileToc = document.querySelector('.toc-mobile');
     const mobileLinks = document.querySelectorAll('[data-toc-mobile-link]');
-    mobileLinks.forEach(link => {
+    mobileLinks.forEach((link) => {
       link.addEventListener('click', () => {
         if (mobileToc) {
           mobileToc.removeAttribute('open');

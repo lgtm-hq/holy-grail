@@ -28,7 +28,12 @@ interface Props {
   external?: boolean;
 }
 
-const { href, title: providedTitle, description: providedDesc, external: forceExternal } = Astro.props;
+const {
+  href,
+  title: providedTitle,
+  description: providedDesc,
+  external: forceExternal,
+} = Astro.props;
 
 // Determine if this is an internal guide link
 const isGuideLink = isGuideHref(href) && !forceExternal;
@@ -80,15 +85,19 @@ if (!title) {
 }
 
 const accentColor = getCategoryColor(category);
-const icon = category ? getCategoryCardIcon(category) : (isExternal ? '🔗' : '📄');
-const faviconUrl = isExternal && domain
-  ? `https://www.google.com/s2/favicons?domain=${domain}&sz=64`
-  : '';
+const icon = category ? getCategoryCardIcon(category) : isExternal ? '🔗' : '📄';
+const faviconUrl =
+  isExternal && domain
+    ? `https://www.google.com/s2/favicons?domain=${domain}&sz=64`
+    : '';
 ---
 
 <a
   href={resolvedHref}
-  class:list={['link-card', { external: isExternal, [`category-${category}`]: category }]}
+  class:list={[
+    'link-card',
+    { external: isExternal, [`category-${category}`]: category },
+  ]}
   style={`--card-accent: ${accentColor};`}
   target={isExternal ? '_blank' : undefined}
   rel={isExternal ? 'noopener noreferrer' : undefined}
@@ -96,16 +105,18 @@ const faviconUrl = isExternal && domain
 >
   <div class="card-icon-wrapper">
     {faviconUrl ? (
-      <img
-        class="card-favicon"
-        src={faviconUrl}
-        alt=""
-        width="24"
-        height="24"
-        loading="lazy"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
-      />
-      <span class="card-icon card-icon-fallback">🔗</span>
+      <>
+        <img
+          class="card-favicon"
+          src={faviconUrl}
+          alt=""
+          width="24"
+          height="24"
+          loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+        />
+        <span class="card-icon card-icon-fallback">🔗</span>
+      </>
     ) : (
       <span class="card-icon">{icon}</span>
     )}
@@ -155,7 +166,11 @@ const faviconUrl = isExternal && domain
 
   .link-card:hover {
     background: color-mix(in srgb, var(--card-accent) 10%, var(--turbo-bg-muted));
-    border-color: color-mix(in srgb, var(--card-accent) 50%, var(--turbo-border-default));
+    border-color: color-mix(
+      in srgb,
+      var(--card-accent) 50%,
+      var(--turbo-border-default)
+    );
     transform: translateX(4px);
     box-shadow:
       0 4px 12px color-mix(in srgb, var(--card-accent) 20%, transparent),
