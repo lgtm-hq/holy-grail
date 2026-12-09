@@ -13,21 +13,34 @@ interface Props {
   difficulty?: 'beginner' | 'intermediate' | 'advanced';
 }
 
-const { title, description, href, category, tags = [], order, slug, difficulty } = Astro.props;
+const {
+  title,
+  description,
+  href,
+  category,
+  tags = [],
+  order,
+  slug,
+  difficulty,
+} = Astro.props;
 
 // Extract slug from href if not provided
 const guideSlug = slug || href.split('/').filter(Boolean).pop() || '';
 const categoryColor = getCategoryColor(category);
 ---
 
-<a href={href} class="guide-card" style={`--category-color: ${categoryColor};`} data-category={category.toLowerCase()} data-difficulty={difficulty || ''}>
+<a
+  href={href}
+  class="guide-card"
+  style={`--category-color: ${categoryColor};`}
+  data-category={category.toLowerCase()}
+  data-difficulty={difficulty || ''}
+>
   <div class="card-header">
     <span class="card-icon">
       <ToolIcon slug={guideSlug} category={category} size={40} />
     </span>
-    {order !== undefined && (
-      <span class="card-order">Quest #{order}</span>
-    )}
+    {order !== undefined && <span class="card-order">Quest #{order}</span>}
   </div>
 
   <div class="card-body">
@@ -192,15 +205,28 @@ const categoryColor = getCategoryColor(category);
   .tag {
     font-size: 0.7rem;
     padding: 2px 8px;
-    background: color-mix(in srgb, var(--category-color, var(--grail-gold)) 15%, var(--turbo-bg-overlay));
-    border: 1px solid color-mix(in srgb, var(--category-color, var(--grail-gold)) 30%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--category-color, var(--grail-gold)) 15%,
+      var(--turbo-bg-overlay)
+    );
+    border: 1px solid
+      color-mix(in srgb, var(--category-color, var(--grail-gold)) 30%, transparent);
     border-radius: var(--radius-full);
     color: var(--turbo-text-primary);
     transition: all var(--transition-fast);
   }
 
   .guide-card:hover .tag {
-    background: color-mix(in srgb, var(--category-color, var(--grail-gold)) 25%, var(--turbo-bg-overlay));
-    border-color: color-mix(in srgb, var(--category-color, var(--grail-gold)) 50%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--category-color, var(--grail-gold)) 25%,
+      var(--turbo-bg-overlay)
+    );
+    border-color: color-mix(
+      in srgb,
+      var(--category-color, var(--grail-gold)) 50%,
+      transparent
+    );
   }
 </style>

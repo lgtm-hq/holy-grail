@@ -5,7 +5,7 @@
 import { getAllCategories } from '../../lib/categories';
 import { withBase } from '../../lib/paths';
 
-const categories = getAllCategories().filter(c => c.slug !== 'tools');
+const categories = getAllCategories().filter((c) => c.slug !== 'tools');
 ---
 
 <section id="categories" class="categories-section">
@@ -23,9 +23,7 @@ const categories = getAllCategories().filter(c => c.slug !== 'tools');
           <div class="category-icon">{category.icon}</div>
           <h3 class="category-name">{category.name}</h3>
           <p class="category-description">{category.description}</p>
-          <span class="category-cta">
-            Begin Quest →
-          </span>
+          <span class="category-cta">Begin Quest →</span>
         </a>
       ))}
     </div>

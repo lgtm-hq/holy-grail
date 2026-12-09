@@ -14,7 +14,9 @@ const base = withBase;
 
 function isActiveNavItem(path: string): boolean {
   const targetPath = base(path);
-  return path === '' ? currentPath === targetPath : currentPath === targetPath || currentPath.startsWith(targetPath);
+  return path === ''
+    ? currentPath === targetPath
+    : currentPath === targetPath || currentPath.startsWith(targetPath);
 }
 ---
 

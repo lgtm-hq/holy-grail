@@ -17,8 +17,16 @@
     aria-controls="theme-flavor-menu"
     aria-label="Theme selector"
   >
-    <img id="theme-flavor-trigger-icon" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="24" height="24" />
-    <span class="trigger-label" id="theme-trigger-label">Theme</span>
+    <img
+      id="theme-flavor-trigger-icon"
+      src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      alt=""
+      width="24"
+      height="24"
+    />
+    <span class="trigger-label" id="theme-trigger-label">
+      Theme
+    </span>
   </button>
   <div id="theme-flavor-menu" class="theme-menu" role="menu"></div>
   <select id="theme-flavor-select" style="display:none" aria-hidden="true"></select>
@@ -104,8 +112,14 @@
   }
 
   @keyframes theme-menu-enter {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* Family groups - populated by wireFlavorSelector */
@@ -121,8 +135,14 @@
   }
 
   @keyframes theme-group-enter {
-    from { opacity: 0; transform: translateY(-2px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(-2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .theme-menu :global(.theme-family-header) {

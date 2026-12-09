@@ -17,7 +17,10 @@ const categoryCount = getAllCategories().length;
 const currentPath = withBase('');
 ---
 
-<BaseLayout title="Holy Grail" description="The quest for the perfect dev environment - comprehensive installation guides for developers">
+<BaseLayout
+  title="Holy Grail"
+  description="The quest for the perfect dev environment - comprehensive installation guides for developers"
+>
   <Header slot="header" currentPath={currentPath} />
 
   <div data-pagefind-ignore="all">

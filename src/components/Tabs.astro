@@ -96,11 +96,7 @@ for (const tab of validTabs) {
 )}
 
 <script>
-  function activateTab(
-    container: HTMLElement,
-    tab: string,
-    sync: boolean,
-  ) {
+  function activateTab(container: HTMLElement, tab: string, sync: boolean) {
     const group = container.dataset.tabsGroup;
     const buttons = container.querySelectorAll<HTMLButtonElement>('.tab');
     const panels = container.querySelectorAll<HTMLElement>('.tab-content');
@@ -119,26 +115,20 @@ for (const tab of validTabs) {
 
     if (sync && group) {
       document
-        .querySelectorAll<HTMLElement>(
-          `.tabs-container[data-tabs-group="${group}"]`,
-        )
+        .querySelectorAll<HTMLElement>(`.tabs-container[data-tabs-group="${group}"]`)
         .forEach((other) => {
           if (other === container) return;
-          other
-            .querySelectorAll<HTMLButtonElement>('.tab')
-            .forEach((b) => {
-              const isActive = b.dataset.tab === tab;
-              b.classList.toggle('active', isActive);
-              b.setAttribute('aria-selected', String(isActive));
-              b.setAttribute('tabindex', isActive ? '0' : '-1');
-            });
-          other
-            .querySelectorAll<HTMLElement>('.tab-content')
-            .forEach((p) => {
-              const isActive = p.dataset.tabContent === tab;
-              p.classList.toggle('active', isActive);
-              p.hidden = !isActive;
-            });
+          other.querySelectorAll<HTMLButtonElement>('.tab').forEach((b) => {
+            const isActive = b.dataset.tab === tab;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-selected', String(isActive));
+            b.setAttribute('tabindex', isActive ? '0' : '-1');
+          });
+          other.querySelectorAll<HTMLElement>('.tab-content').forEach((p) => {
+            const isActive = p.dataset.tabContent === tab;
+            p.classList.toggle('active', isActive);
+            p.hidden = !isActive;
+          });
         });
     }
 
@@ -174,7 +164,7 @@ for (const tab of validTabs) {
         const hashMatch = Array.from(buttons).find(
           (b) =>
             b.dataset.tab === hash ||
-            b.dataset.tab?.toLowerCase() === hash.toLowerCase(),
+            b.dataset.tab?.toLowerCase() === hash.toLowerCase()
         );
         if (hashMatch?.dataset.tab) {
           activateTab(container, hashMatch.dataset.tab, true);
@@ -187,9 +177,7 @@ for (const tab of validTabs) {
           // localStorage unavailable
         }
         if (saved) {
-          const hasTab = Array.from(buttons).some(
-            (b) => b.dataset.tab === saved,
-          );
+          const hasTab = Array.from(buttons).some((b) => b.dataset.tab === saved);
           if (hasTab) {
             activateTab(container, saved, false);
           }
@@ -213,9 +201,7 @@ for (const tab of validTabs) {
       tablist?.addEventListener('keydown', (e: Event) => {
         const event = e as KeyboardEvent;
         const tabsArray = Array.from(buttons);
-        const currentIndex = tabsArray.findIndex(
-          (b) => b === document.activeElement,
-        );
+        const currentIndex = tabsArray.findIndex((b) => b === document.activeElement);
         if (currentIndex === -1) return;
 
         let newIndex: number | null = null;
@@ -227,8 +213,7 @@ for (const tab of validTabs) {
             break;
           case 'ArrowLeft':
           case 'ArrowUp':
-            newIndex =
-              (currentIndex - 1 + tabsArray.length) % tabsArray.length;
+            newIndex = (currentIndex - 1 + tabsArray.length) % tabsArray.length;
             break;
           case 'Home':
             newIndex = 0;
@@ -262,19 +247,16 @@ for (const tab of validTabs) {
     }
     if (!hash) return;
 
-    document
-      .querySelectorAll<HTMLElement>('.tabs-container')
-      .forEach((container) => {
-        const buttons = container.querySelectorAll<HTMLButtonElement>('.tab');
-        const match = Array.from(buttons).find(
-          (b) =>
-            b.dataset.tab === hash ||
-            b.dataset.tab?.toLowerCase() === hash.toLowerCase(),
-        );
-        if (match?.dataset.tab) {
-          activateTab(container, match.dataset.tab, true);
-        }
-      });
+    document.querySelectorAll<HTMLElement>('.tabs-container').forEach((container) => {
+      const buttons = container.querySelectorAll<HTMLButtonElement>('.tab');
+      const match = Array.from(buttons).find(
+        (b) =>
+          b.dataset.tab === hash || b.dataset.tab?.toLowerCase() === hash.toLowerCase()
+      );
+      if (match?.dataset.tab) {
+        activateTab(container, match.dataset.tab, true);
+      }
+    });
   });
 
   document.addEventListener('DOMContentLoaded', initTabs);

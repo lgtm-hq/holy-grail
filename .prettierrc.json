@@ -5,7 +5,14 @@
   "printWidth": 88,
   "trailingComma": "es5",
   "proseWrap": "always",
+  "plugins": ["prettier-plugin-astro"],
   "overrides": [
+    {
+      "files": "*.astro",
+      "options": {
+        "parser": "astro"
+      }
+    },
     {
       "files": "renovate.json",
       "options": {

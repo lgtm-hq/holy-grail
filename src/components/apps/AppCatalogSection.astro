@@ -23,13 +23,17 @@ const { section } = Astro.props;
       <div class="grp" data-grp>
         <h3 class="grp-label">{group.label}</h3>
         <div class="cards">
-          {group.apps.map((app) => <AppCard app={app} sectionIcon={section.icon} />)}
+          {group.apps.map((app) => (
+            <AppCard app={app} sectionIcon={section.icon} />
+          ))}
         </div>
       </div>
     ))
   ) : (
     <div class="cards">
-      {section.apps.map((app) => <AppCard app={app} sectionIcon={section.icon} />)}
+      {section.apps.map((app) => (
+        <AppCard app={app} sectionIcon={section.icon} />
+      ))}
     </div>
   )}
 

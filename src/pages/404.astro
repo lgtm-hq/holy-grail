@@ -7,13 +7,21 @@ import { withBase } from '../lib/paths';
 const blackKnightImage = withBase('images/black-knight-404.svg');
 ---
 
-<BaseLayout title="Page Not Found" description="None shall pass! The page you seek does not exist.">
+<BaseLayout
+  title="Page Not Found"
+  description="None shall pass! The page you seek does not exist."
+>
   <Header slot="header" />
 
   <div class="not-found">
     <div class="container">
       <div class="not-found-image">
-        <img src={blackKnightImage} alt="The Black Knight says 'Tis but a scratch!" width="280" height="280" />
+        <img
+          src={blackKnightImage}
+          alt="The Black Knight says 'Tis but a scratch!"
+          width="280"
+          height="280"
+        />
       </div>
 
       <h1 class="not-found-title">None Shall Pass!</h1>
@@ -45,7 +53,15 @@ const blackKnightImage = withBase('images/black-knight-404.svg');
       <div class="not-found-search">
         <p>Or bring us... a shrubbery! (Just kidding, try searching instead):</p>
         <a href={withBase('search/')} class="search-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
@@ -80,7 +96,8 @@ const blackKnightImage = withBase('images/black-knight-404.svg');
   }
 
   @keyframes float {
-    0%, 100% {
+    0%,
+    100% {
       transform: translateY(0) rotate(-2deg);
     }
     50% {

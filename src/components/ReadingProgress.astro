@@ -35,9 +35,10 @@
     const bar = document.querySelector('.reading-progress-bar') as HTMLElement;
     if (!bar) return;
 
-    const article = document.querySelector('.guide-content') ||
-                    document.querySelector('article') ||
-                    document.querySelector('main');
+    const article =
+      document.querySelector('.guide-content') ||
+      document.querySelector('article') ||
+      document.querySelector('main');
 
     if (!article) {
       bar.parentElement?.remove();
@@ -57,7 +58,8 @@
       const range = end - start;
 
       // Guard against division by zero
-      const progress = range === 0 ? 0 : Math.min(Math.max((scrollY - start) / range, 0), 1);
+      const progress =
+        range === 0 ? 0 : Math.min(Math.max((scrollY - start) / range, 0), 1);
 
       bar.style.transform = `scaleX(${progress})`;
     }

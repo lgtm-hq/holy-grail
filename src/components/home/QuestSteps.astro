@@ -3,17 +3,35 @@
  * QuestSteps - Shows the four-step guide journey
  */
 const questSteps = [
-  { icon: '🗺️', title: 'Choose Your Path', description: 'Browse categories or search for specific tools' },
-  { icon: '📖', title: 'Follow the Guide', description: 'Step-by-step instructions with code examples' },
-  { icon: '⚔️', title: 'Conquer Setup', description: 'Copy commands and configure with confidence' },
-  { icon: '🏆', title: 'Claim Victory', description: 'Download guides for offline reference' },
+  {
+    icon: '🗺️',
+    title: 'Choose Your Path',
+    description: 'Browse categories or search for specific tools',
+  },
+  {
+    icon: '📖',
+    title: 'Follow the Guide',
+    description: 'Step-by-step instructions with code examples',
+  },
+  {
+    icon: '⚔️',
+    title: 'Conquer Setup',
+    description: 'Copy commands and configure with confidence',
+  },
+  {
+    icon: '🏆',
+    title: 'Claim Victory',
+    description: 'Download guides for offline reference',
+  },
 ];
 ---
 
 <section class="quest-section">
   <div class="container">
     <h2 class="section-title">How It Works</h2>
-    <p class="section-subtitle">Your journey to development mastery in four simple steps</p>
+    <p class="section-subtitle">
+      Your journey to development mastery in four simple steps
+    </p>
 
     <div class="quest-steps">
       {questSteps.map((step, index) => (

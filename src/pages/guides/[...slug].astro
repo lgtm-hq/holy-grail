@@ -7,7 +7,11 @@ import TableOfContents from '../../components/TableOfContents.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import BackToTop from '../../components/BackToTop.astro';
 import { getCollection, render } from 'astro:content';
-import { getCategoryIcon, getCategoryColor, getCategorySlug } from '../../lib/categories';
+import {
+  getCategoryIcon,
+  getCategoryColor,
+  getCategorySlug,
+} from '../../lib/categories';
 import { getDifficulty } from '../../lib/difficulties';
 import { withBase } from '../../lib/paths';
 import { getToolIcon } from '../../lib/toolIcons';
@@ -46,7 +50,10 @@ const base = withBase;
 
 // Build dynamic guide URL for sharing/display
 const guideUrl = Astro.site
-  ? new URL(`${import.meta.env.BASE_URL}guides/${guide.id}/`, Astro.site).href.replace(/([^:]\/)\/+/g, '$1')
+  ? new URL(`${import.meta.env.BASE_URL}guides/${guide.id}/`, Astro.site).href.replace(
+      /([^:]\/)\/+/g,
+      '$1'
+    )
   : `guides/${guide.id}/`;
 
 // Get related guides if specified, preserving frontmatter order
@@ -61,8 +68,8 @@ const difficulty = guideData.difficulty ? getDifficulty(guideData.difficulty) : 
 
 // Hero image: use frontmatter heroImage, or fall back to tool icon SVG
 const toolIcon = getToolIcon(guide.id, guideData.category);
-const heroImage = guideData.heroImage
-  || (toolIcon.type === 'svg' ? toolIcon.value : '');
+const heroImage =
+  guideData.heroImage || (toolIcon.type === 'svg' ? toolIcon.value : '');
 const heroAlt = toolIcon.alt || guideData.title;
 ---
 
@@ -88,8 +95,12 @@ const heroAlt = toolIcon.alt || guideData.title;
       <!-- Breadcrumb -->
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
-          <li><a href={base('')}>Home</a></li>
-          <li><a href={base('guides/')}>Guides</a></li>
+          <li>
+            <a href={base('')}>Home</a>
+          </li>
+          <li>
+            <a href={base('guides/')}>Guides</a>
+          </li>
           <li>
             {getCategorySlug(guideData.category) ? (
               <a href={base(`categories/${getCategorySlug(guideData.category)}/`)}>
@@ -123,22 +134,26 @@ const heroAlt = toolIcon.alt || guideData.title;
       <header class="guide-header">
         <div class="guide-meta">
           <span class="category-badge" style={`--category-color: ${categoryColor};`}>
-            <span class="category-icon" aria-hidden="true">{icon}</span>
+            <span class="category-icon" aria-hidden="true">
+              {icon}
+            </span>
             {guideData.category}
           </span>
           {typeof guideData.order === 'number' && (
             <span class="quest-number">Quest #{guideData.order}</span>
           )}
           {difficulty && (
-            <span class="difficulty-badge" style={`--difficulty-color: ${difficulty.color};`}>
+            <span
+              class="difficulty-badge"
+              style={`--difficulty-color: ${difficulty.color};`}
+            >
               <span aria-hidden="true">{difficulty.icon}</span>
               {difficulty.label}
             </span>
           )}
           {guideData.estimatedMinutes && (
             <span class="time-estimate">
-              <span aria-hidden="true">⏱️</span>
-              ~{guideData.estimatedMinutes} min
+              <span aria-hidden="true">⏱️</span>~{guideData.estimatedMinutes} min
             </span>
           )}
         </div>
@@ -177,7 +192,12 @@ const heroAlt = toolIcon.alt || guideData.title;
               const relatedData = related.data as GuideData;
               return (
                 <a href={base(`guides/${related.id}/`)} class="related-card">
-                  <ToolIcon slug={related.id} category={relatedData.category} size={24} class="related-icon" />
+                  <ToolIcon
+                    slug={related.id}
+                    category={relatedData.category}
+                    size={24}
+                    class="related-icon"
+                  />
                   <div class="related-content">
                     <span class="related-name">{relatedData.title}</span>
                     <span class="related-desc">{relatedData.description}</span>
@@ -196,7 +216,10 @@ const heroAlt = toolIcon.alt || guideData.title;
             <span class="nav-title">All Guides</span>
           </a>
           {getCategorySlug(guideData.category) ? (
-            <a href={base(`categories/${getCategorySlug(guideData.category)}/`)} class="nav-link next">
+            <a
+              href={base(`categories/${getCategorySlug(guideData.category)}/`)}
+              class="nav-link next"
+            >
               <span class="nav-direction">More in</span>
               <span class="nav-title">{guideData.category} →</span>
             </a>
@@ -254,7 +277,7 @@ const heroAlt = toolIcon.alt || guideData.title;
     color: var(--grail-gold);
   }
 
-  .breadcrumb li[aria-current="page"] {
+  .breadcrumb li[aria-current='page'] {
     color: var(--turbo-text-primary);
     font-weight: 500;
   }
@@ -293,7 +316,9 @@ const heroAlt = toolIcon.alt || guideData.title;
     height: 80px;
     flex-shrink: 0;
     object-fit: contain;
-    filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--hero-accent) 30%, transparent));
+    filter: drop-shadow(
+      0 2px 8px color-mix(in srgb, var(--hero-accent) 30%, transparent)
+    );
     position: relative;
     z-index: 1;
   }
@@ -535,7 +560,11 @@ const heroAlt = toolIcon.alt || guideData.title;
     align-items: center;
     gap: var(--space-xs);
     padding: var(--space-xs) var(--space-sm);
-    background: color-mix(in srgb, var(--difficulty-color, var(--turbo-text-secondary)) 15%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--difficulty-color, var(--turbo-text-secondary)) 15%,
+      transparent
+    );
     border: 1px solid var(--difficulty-color, var(--turbo-border-default));
     border-radius: var(--radius-full);
     font-family: var(--font-display);
@@ -628,5 +657,4 @@ const heroAlt = toolIcon.alt || guideData.title;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-
 </style>
