@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # py-lintro 0.60.2 pinned to immutable digest for reproducibility
-  LINTRO_IMAGE: ghcr.io/lgtm-hq/py-lintro:0.60.2@sha256:480cd6cfc40c6ad27ec1491a208fa3111fc72c679fc3a4246762c5cbd8752175
+  # py-lintro 0.184.0 pinned to immutable digest for reproducibility
+  LINTRO_IMAGE: ghcr.io/lgtm-hq/py-lintro:0.184.0@sha256:e9f45d4bdd9826f52d80a74558fca1ccf8cc8afbce39db6e6f9a14a8ef6d2535
 
 jobs:
   security-audit:
@@ -30,7 +30,7 @@ jobs:
     runs-on: ${{ vars.LGTM_CI_RUNNER || 'ubuntu-26.04' }}
     timeout-minutes: 10
     steps:
-      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         if: ${{ !env.ACT }}
         with:
           egress-policy: block
@@ -71,7 +71,7 @@ jobs:
     runs-on: ${{ vars.LGTM_CI_RUNNER || 'ubuntu-26.04' }}
     timeout-minutes: 5
     steps:
-      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         if: ${{ !env.ACT }}
         with:
           egress-policy: block
