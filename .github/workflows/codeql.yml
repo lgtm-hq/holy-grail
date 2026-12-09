@@ -56,5 +56,7 @@ jobs:
     permissions:
       # read: checkout repository for CodeQL analysis
       contents: read
+      # read: the v0.119 reusable's analyze job declares actions: read
+      actions: read
       # write: upload CodeQL findings to the Security tab
       security-events: write
