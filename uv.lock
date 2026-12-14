@@ -127,16 +127,16 @@ wheels = [
 
 [[package]]
 name = "idna"
-version = "3.21"
+version = "3.22"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb", size = 225738, upload-time = "2026-12-04T01:41:56.416Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", hash = "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed", size = 227462, upload-time = "2026-12-10T23:00:32.737Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7", size = 69750, upload-time = "2026-12-04T01:41:55.252Z" },
+    { url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl", hash = "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4", size = 70668, upload-time = "2026-12-10T23:00:31.536Z" },
 ]
 
 [[package]]
 name = "lintro"
-version = "0.184.2"
+version = "0.189.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -152,9 +152,9 @@ dependencies = [
     { name = "tabulate" },
     { name = "watchdog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1f/76/3336ea36aa1471e477d810878da1b5d1ac17026e054696ed1ffc7c97f9a2/lintro-0.184.2.tar.gz", hash = "sha256:37a1e4783754e613e0f11e1734413c0a9354118904ed4a2b2de239e837ea9e92", size = 3483772, upload-time = "2026-12-09T18:04:15.826Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/78/56/672ad4431da67bdbf61cbd5c971f8197472bb0be7c4727f7e91d3f2198b0/lintro-0.189.0.tar.gz", hash = "sha256:5d544224c904b533ec95f2e2277d14c8c92bbc776fbe9d0197272844e341d662", size = 3522384, upload-time = "2026-12-12T11:47:52.908Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f9/1f/d746060d504704577dde64ac07ec3e807857a41b5103232e1923d0b7d2df/lintro-0.184.2-py3-none-any.whl", hash = "sha256:ee5b2c73d2a9f8142a8885df344559356305542e950a72a64e51b30a24ccc8dc", size = 2462512, upload-time = "2026-12-09T18:04:11.961Z" },
+    { url = "https://files.pythonhosted.org/packages/74/5c/15aabf61212080c6b172653e4db4d3b5c5d8382bf2319042e163841c7a6b/lintro-0.189.0-py3-none-any.whl", hash = "sha256:cee59e168d3de47f139ec1492b5321693f8cf7f49bca79e1561eb73f585e4554", size = 2493018, upload-time = "2026-12-12T11:47:49.687Z" },
 ]
 
 [[package]]
