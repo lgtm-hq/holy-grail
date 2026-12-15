@@ -10,7 +10,7 @@ sync_pagefind() {
 		return 0
 	fi
 	rm -rf public/pagefind
-	cp -r "$src" public/pagefind
+	cp -R "$src" public/pagefind
 	echo "[sync-assets] Synced pagefind index to public/"
 }
 
@@ -22,7 +22,7 @@ sync_theme_css() {
 	fi
 	rm -rf public/packages/css/dist/themes
 	mkdir -p public/packages/css/dist
-	cp -r "$src" public/packages/css/dist/themes
+	cp -R "$src" public/packages/css/dist/themes
 	local count
 	count=$(find public/packages/css/dist/themes -maxdepth 1 -type f -name '*.css' | wc -l | tr -d ' ')
 	echo "[sync-assets] Synced $count theme CSS files to public/"
