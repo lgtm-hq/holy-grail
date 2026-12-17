@@ -84,7 +84,7 @@ Sets up Bun and Node.js with dependency caching.
 ```yaml
 - uses: ./.github/actions/setup-env
   with:
-    node-version: '22.23.4' # optional, default: 22.23.4 (minimum supported)
+    node-version: '26' # optional, default: 26
     bun-version: 'latest' # optional, default: latest
     frozen-lockfile: 'true' # optional, default: true
 ```

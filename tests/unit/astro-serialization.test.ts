@@ -56,10 +56,14 @@ test("CI and package engines satisfy Astro's Node minimum", () => {
   const astro = astroRequire("./package.json");
   const minimum = astro.engines.node.match(/\d+\.\d+\.\d+/)[0];
   expect(project.engines.node).toBe(`>=${minimum}`);
-  expect(readFileSync(".github/actions/setup-env/action.yml", "utf8")).toContain(
-    `default: '${minimum}'`,
-  );
-  expect(readFileSync(".github/workflows/quality-ci.yml", "utf8")).toContain(
-    `node-version: '${minimum}'`,
-  );
+  // CI runs the org's current Node major, which must be above Astro's floor major.
+  const setup = Bun.YAML.parse(readFileSync(".github/actions/setup-env/action.yml", "utf8"));
+  const quality = Bun.YAML.parse(readFileSync(".github/workflows/quality-ci.yml", "utf8"));
+  for (const pin of [
+    setup.inputs["node-version"].default,
+    quality.jobs.build.with["node-version"],
+  ]) {
+    expect(pin).toMatch(/^\d+$/);
+    expect(Number(pin)).toBeGreaterThan(Number(minimum.split(".")[0]));
+  }
 });
