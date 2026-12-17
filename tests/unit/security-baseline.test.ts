@@ -10,11 +10,13 @@ test("the Node contract covers patched Undici and the locked build tooling", () 
   expect(Number(floor[1])).toBeGreaterThanOrEqual(22);
   if (Number(floor[1]) === 22) expect(Number(floor[2])).toBeGreaterThanOrEqual(22);
 
-  const version = floor.slice(1).join(".");
+  // CI pins one Node major everywhere, above the engines floor's major.
   const setup = Bun.YAML.parse(read(".github/actions/setup-env/action.yml"));
   const quality = Bun.YAML.parse(read(".github/workflows/quality-ci.yml"));
-  expect(setup.inputs["node-version"].default).toBe(version);
-  expect(quality.jobs.build.with["node-version"]).toBe(version);
+  const ci = setup.inputs["node-version"].default;
+  expect(quality.jobs.build.with["node-version"]).toBe(ci);
+  expect(ci).toMatch(/^\d+$/);
+  expect(Number(ci)).toBeGreaterThan(Number(floor[1]));
 });
 
 test("all locked Undici copies remain on the patched 8.x security baseline", () => {
