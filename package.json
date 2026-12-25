@@ -23,7 +23,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@pagefind/default-ui": "1.6.0",
-    "markdownlint-cli2": "0.24.2",
+    "markdownlint-cli2": "0.25.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "pagefind": "1.6.0",
