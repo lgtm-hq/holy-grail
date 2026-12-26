@@ -23,7 +23,7 @@ import {
   smartHomeSection,
 } from "./sections/remote-fun-home";
 
-export type * from "./apps-types";
+export type { App, AppSection, GroupSection, Section, SectionBase } from "./apps-types";
 
 export const sections: Section[] = [
   passwordManagersSection,
